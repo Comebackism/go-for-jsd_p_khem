@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\candidate.json",
+    "sha256": "c147410fe033e5ef430c169b27c09ec64f7b515cad3e5b19661b410d53479c18",
+    "bytes": 7157
+  },
+  "artifact": {
+    "path": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\go-jsd-file-flow.html",
+    "sha256": "c7aa94592d55c499940e09aabe645404c827196abef58b5a51ab543554f5fd22",
+    "bytes": 854713
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"th\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "architecture",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "th",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\review-2\\go-jsd-file-flow.finalize.json",
+    "summaryReceipt": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\review-2\\go-jsd-file-flow.finalize-summary.json",
+    "browserCheckReceipt": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\review-2\\go-jsd-file-flow.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "summary": "Adds validate --json --with-layout and Atlas directed file imports; fixes Workflow clearance, Sequence WebM pulses, and Code Analysis recovery.",
+    "checkedAt": "2026-12-01T02:36:55.945Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.3. A previous check at 2026-12-01T02:36:55.945Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2568,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

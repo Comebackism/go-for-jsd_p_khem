@@ -48,6 +48,26 @@ info:
   contact: {}
 paths:
   /users:
+    get:
+      consumes:
+      - application/json
+      description: This endpoint returns all users.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.User'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ErrorResponse'
+      summary: Get all users
+      tags:
+      - users
     post:
       consumes:
       - application/json

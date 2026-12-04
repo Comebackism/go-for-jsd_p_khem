@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "go-for-jsd: ไฟล์ไหนสัมพันธ์กับไฟล์ไหน",
+    "locale": "th",
+    "output": ".archify/architecture-gojsd-files-20261201-093627/go-jsd-file-flow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/KhemVI/go-for-jsd.git",
+      "provider": "github",
+      "revision": "d6812076a5270fb47fcd6db6561fbb3f05b31d3a"
+    }
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client / Swagger UI",
+      "sublabel": "ยิง HTTP เข้ามา",
+      "pos": [40, 212],
+      "size": [130, 64]
+    },
+    {
+      "id": "main",
+      "type": "backend",
+      "label": "main.go",
+      "sublabel": "bootstrap :8421",
+      "tag": "godotenv → Mongo → Gin",
+      "pos": [280, 208],
+      "size": [160, 72],
+      "sources": [{ "path": "main.go", "line": 20, "end_line": 51 }]
+    },
+    {
+      "id": "middleware",
+      "type": "backend",
+      "label": "middlewares/timeout.go",
+      "sublabel": "TimeoutMiddleware(5s)",
+      "pos": [275, 40],
+      "size": [170, 64],
+      "sources": [{ "path": "middlewares/timeout.go", "line": 11, "end_line": 23 }]
+    },
+    {
+      "id": "models",
+      "type": "backend",
+      "label": "models/users.go",
+      "sublabel": "struct User (BSON/JSON)",
+      "pos": [948, 40],
+      "size": [150, 64],
+      "sources": [{ "path": "models/users.go", "line": 9, "end_line": 16 }]
+    },
+    {
+      "id": "common",
+      "type": "backend",
+      "label": "common/request.go",
+      "sublabel": "+ response.go (DTO)",
+      "pos": [1165, 40],
+      "size": [170, 64],
+      "sources": [
+        { "path": "common/request.go", "line": 3, "end_line": 8 },
+        { "path": "common/response.go", "line": 3, "end_line": 9 }
+      ]
+    },
+    {
+      "id": "routes",
+      "type": "backend",
+      "label": "routes/user_routes.go",
+      "sublabel": "SetupRoutes: /users",
+      "tag": "db.Collection(\"users\")",
+      "pos": [576, 208],
+      "size": [180, 72],
+      "sources": [{ "path": "routes/user_routes.go", "line": 10, "end_line": 21 }]
+    },
+    {
+      "id": "controller",
+      "type": "backend",
+      "label": "controllers/user_controller.go",
+      "sublabel": "Create / Get / GetByID / Delete",
+      "pos": [918, 200],
+      "size": [210, 88],
+      "sources": [
+        { "path": "controllers/user_controller.go", "line": 30, "end_line": 51 },
+        { "path": "controllers/user_controller.go", "line": 54, "end_line": 73 },
+        { "path": "controllers/user_controller.go", "line": 108, "end_line": 118 }
+      ]
+    },
+    {
+      "id": "docs",
+      "type": "backend",
+      "label": "docs/docs.go",
+      "sublabel": "Swagger spec + UI",
+      "tag": "/swagger/*any (dev)",
+      "pos": [935, 362],
+      "size": [175, 64],
+      "sources": [
+        { "path": "docs/docs.go", "line": 1, "label": "generate ด้วย swag" },
+        { "path": "main.go", "line": 43, "end_line": 48 }
+      ]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "db: test_khem",
+      "tag": "collection: users",
+      "pos": [1310, 207],
+      "size": [170, 74],
+      "sources": [
+        { "path": "main.go", "line": 36, "label": "เลือก MONGODB_DB" },
+        { "path": ".env-example", "line": 4, "label": "ชื่อฐานข้อมูล" },
+        { "path": "routes/user_routes.go", "line": 11, "label": "collection users" }
+      ]
+    },
+    {
+      "id": "config",
+      "type": "backend",
+      "label": "config/db.go",
+      "sublabel": "InitMongoDB()",
+      "tag": "mongo.Connect(MONGODB_URI)",
+      "pos": [282, 362],
+      "size": [155, 64],
+      "sources": [{ "path": "config/db.go", "line": 13, "end_line": 25 }]
+    },
+    {
+      "id": "env",
+      "type": "external",
+      "label": ".env",
+      "sublabel": "APP_ENV / PORT / MONGODB_*",
+      "pos": [15, 362],
+      "size": [160, 64],
+      "sources": [
+        { "path": ".env-example", "line": 1, "end_line": 6, "label": "ตัวอย่างค่า config" }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "client-main", "from": "client", "to": "main", "label": "HTTP request", "variant": "emphasis" },
+    { "id": "env-main", "from": "env", "to": "main", "label": "APP_ENV / PORT" },
+    { "id": "env-config", "from": "env", "to": "config", "label": "MONGODB_URI" },
+    { "id": "main-middleware", "from": "main", "to": "middleware", "label": "router.Use(5s)" },
+    { "id": "main-routes", "from": "main", "to": "routes", "label": "SetupRoutes(db)", "variant": "emphasis" },
+    { "id": "main-config", "from": "main", "to": "config", "label": "InitMongoDB()" },
+    { "id": "routes-controller", "from": "routes", "to": "controller", "label": "handler + Collection", "variant": "emphasis" },
+    { "id": "controller-models", "from": "controller", "to": "models", "label": "สร้าง models.User" },
+    { "id": "controller-common", "from": "controller", "to": "common", "label": "ใช้ common" },
+    { "id": "controller-docs", "from": "controller", "to": "docs", "label": "swag จาก @annotation" },
+    { "id": "controller-mongo", "from": "controller", "to": "mongo", "label": "Insert / Find / Delete", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "เส้นทางของ request",
+      "items": [
+        "Client → main.go → routes → controller → MongoDB",
+        "middlewares/timeout.go ครอบทุก request ด้วย deadline 5 วินาที",
+        "Controller ทุกเมธอดเรียก c.Request.Context() จึงใช้ deadline เดียวกันกับ MongoDB"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "ตอนสตาร์ตโปรแกรม",
+      "items": [
+        "main.go โหลด .env ด้วย godotenv แล้วอ่าน PORT / MONGODB_DB / APP_ENV",
+        "config.InitMongoDB() เปิด connection ด้วย MONGODB_URI (timeout 10 วินาที)",
+        "main.go เลือกฐานข้อมูลแล้วส่ง db ให้ routes.SetupRoutes()"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "เอกสาร Swagger",
+      "items": [
+        "docs/docs.go ถูก generate โดย swag จากคอมเมนต์ // @... ใน controllers/user_controller.go",
+        "main.go เสิร์ฟหน้า UI ที่ /swagger/*any เฉพาะเมื่อ APP_ENV=dev"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "จุดที่ควรระวัง",
+      "items": [
+        "lesson0/*.go เป็นแบบฝึกแยกจากตัวแอป และทำให้ go build ./... ล้มเพราะมี func main ซ้ำ 4 ไฟล์",
+        "middlewares/timeout.go เช็ค ctx.Err() หลัง c.Next() จึงตอบ 504 ซ้อนทับ response ที่ handler ตอบไปแล้ว"
+      ]
+    }
+  ]
+}

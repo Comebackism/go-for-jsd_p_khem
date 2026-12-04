@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "933a2829-01d2-4d48-a1f2-fcd6d2eddbf6",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\candidate.json",
+  "output": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\go-jsd-file-flow.html",
+  "specification": {
+    "sha256": "c147410fe033e5ef430c169b27c09ec64f7b515cad3e5b19661b410d53479c18",
+    "bytes": 7157
+  },
+  "artifact": {
+    "sha256": "c7aa94592d55c499940e09aabe645404c827196abef58b5a51ab543554f5fd22",
+    "bytes": 854713
+  }
+}

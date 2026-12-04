@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\candidate.json",
+    "sha256": "aa7d549bdad44dc5b83c536b7f47e0aa4ab28084e67e8f8a4c35aefbac785d59",
+    "bytes": 7247
+  },
+  "artifact": {
+    "path": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\go-jsd-file-flow.html",
+    "sha256": "beb39e315486e618e4d93d7ed5f883a13831c218ddbfe049f0f811dc781149e0",
+    "bytes": 855915
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"th\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "architecture",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "th",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\go-jsd-file-flow.finalize.json",
+    "summaryReceipt": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\go-jsd-file-flow.finalize-summary.json",
+    "browserCheckReceipt": "D:\\intern_project\\go-for-jsd\\.archify\\architecture-gojsd-files-20261201-093627\\go-jsd-file-flow.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "summary": "Adds validate --json --with-layout and Atlas directed file imports; fixes Workflow clearance, Sequence WebM pulses, and Code Analysis recovery.",
+    "checkedAt": "2026-12-01T02:36:55.945Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.3. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2736,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 3,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "env-config",
+            "from": "env",
+            "to": "config",
+            "label": "MONGODB_URI",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 3,
+          "stretch": 1.376
+        },
+        {
+          "relationship": {
+            "id": "main-routes",
+            "from": "main",
+            "to": "routes",
+            "label": "SetupRoutes(router, db)",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 1.318
+        },
+        {
+          "relationship": {
+            "id": "routes-controller",
+            "from": "routes",
+            "to": "controller",
+            "label": "handler + Collection",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 3,
+          "stretch": 1.247
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "env → config needs 3 bends: move node env or config so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "main → routes needs 3 bends: move node main or routes so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "routes → controller needs 3 bends: move node routes or controller so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  },
+  "layoutReviewRecommendation": {
+    "action": "inspect-leading-space",
+    "evidence": {
+      "measured": true,
+      "emptyTopPx": 158,
+      "emptyTopRatio": 0.257,
+      "occupiedTop": 158,
+      "viewBoxTop": 0,
+      "canvasHeight": 614,
+      "typicalNodeHeight": 64,
+      "reviewSuggested": true
+    },
+    "reason": "Measured content, including routes and labels, leaves a large empty area above the diagram. This is a composition suggestion, not a failed gate.",
+    "repair": "Check whether that leading space is intentional. If not, reposition the connected scene nearer the canvas origin while retaining room for its actual boundaries, labels and return routes. Preserve all meaning and user-fixed geometry, then rerun finalize. No screenshot is required."
+  }
+}

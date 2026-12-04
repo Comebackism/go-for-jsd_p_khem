@@ -50,6 +50,14 @@ func (uc *UserController) CreateUser(c *gin.Context) {
 	c.JSON(http.StatusOK, user)
 }
 
+// @Summary      Get all users
+// @Description  This endpoint returns all users.
+// @Tags         users
+// @Accept       json
+// @Produce      json
+// @Success      200  {array}   models.User
+// @Failure      400  {object}  common.ErrorResponse
+// @Router       /users [get]
 // Get Users
 func (uc *UserController) GetUsers(c *gin.Context) {
 	var users []models.User
