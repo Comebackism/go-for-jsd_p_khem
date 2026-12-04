@@ -17,6 +17,15 @@ import (
 	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
+// @title        Baro Backend
+// @version      1.0
+// @description  Backend API (Gin + MongoDB) with JWT authentication.
+// @host         localhost:8421
+// @BasePath     /
+// @securityDefinitions.apikey BearerAuth
+// @in                         header
+// @name                       Authorization
+// @description                Type "Bearer <token>" (with a space after Bearer)
 func main() {
 	// Load env
 	err := godotenv.Load(".env")
@@ -37,7 +46,9 @@ func main() {
 
 	// Initialize Gin router
 	router := gin.Default()
+	router.Use(middlewares.CorsMiddleware())
 	router.Use(middlewares.TimeoutMiddleware(5 * time.Second))
+	routes.SetupAuthRoutes(router, db)
 	routes.SetupRoutes(router, db)
 
 	// Initialize Swagger

@@ -1,0 +1,36 @@
+meta {
+  name: Create User
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/users/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Second User",
+    "email": "second@example.com",
+    "password": "abcdef"
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("userId", res.body.id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+  test("id saved to env", function() {
+    expect(bru.getEnvVar("userId")).to.be.a("string");
+  });
+}
